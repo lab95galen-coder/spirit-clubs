@@ -1,1 +1,178 @@
-{}
+{
+  "avtozavodskaya": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "altufyevo": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "belyaevo": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "gagarinsky": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "dezhneva": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "kashirskoe": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "kotelniki": {
+    "r1": 4,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "krylatskoe": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "matveevsky": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "nekrasovka": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "nizhegorodskaya": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "prokshino": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "rasskazovka": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "savelovskaya": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "sevastopolsky": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "strogino": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "tekhnopark": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "tulskaya": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "federation": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "chertanovskaya": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "shchukinskaya": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  },
+  "yugo_vostochnaya": {
+    "r1": null,
+    "r2": null,
+    "workday": false,
+    "weekend": false,
+    "avoid": false,
+    "note": ""
+  }
+}
