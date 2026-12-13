@@ -112,7 +112,7 @@
     "note": ""
   },
   "sevastopolsky": {
-    "r1": null,
+    "r1": 2,
     "r2": 2,
     "workday": false,
     "weekend": false,
