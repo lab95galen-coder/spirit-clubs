@@ -144,7 +144,7 @@
     "note": ""
   },
   "federation": {
-    "r1": null,
+    "r1": 1,
     "r2": null,
     "workday": false,
     "weekend": false,
