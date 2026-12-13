@@ -170,7 +170,7 @@
   "yugo_vostochnaya": {
     "r1": 5,
     "r2": null,
-    "workday": false,
+    "workday": true,
     "weekend": false,
     "avoid": false,
     "note": ""
