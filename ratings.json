@@ -52,8 +52,8 @@
     "r2": null,
     "workday": false,
     "weekend": false,
-    "avoid": false,
-    "note": ""
+    "avoid": true,
+    "note": "Много народу"
   },
   "krylatskoe": {
     "r1": null,
