@@ -80,7 +80,7 @@
     "note": "Большой, народу тьма "
   },
   "nizhegorodskaya": {
-    "r1": null,
+    "r1": 3,
     "r2": 5,
     "workday": false,
     "weekend": false,
