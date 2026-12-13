@@ -116,7 +116,7 @@
     "r2": 2,
     "workday": false,
     "weekend": false,
-    "avoid": false,
+    "avoid": true,
     "note": "Фу, мелкий старый "
   },
   "strogino": {
