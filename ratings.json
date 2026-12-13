@@ -171,7 +171,7 @@
     "r1": 5,
     "r2": 5,
     "workday": true,
-    "weekend": false,
+    "weekend": true,
     "avoid": false,
     "note": ""
   }
