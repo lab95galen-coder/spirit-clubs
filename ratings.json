@@ -73,7 +73,7 @@
   },
   "nekrasovka": {
     "r1": null,
-    "r2": null,
+    "r2": 3,
     "workday": false,
     "weekend": false,
     "avoid": true,
