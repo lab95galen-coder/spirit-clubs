@@ -76,7 +76,7 @@
     "r2": null,
     "workday": false,
     "weekend": false,
-    "avoid": false,
+    "avoid": true,
     "note": ""
   },
   "nizhegorodskaya": {
