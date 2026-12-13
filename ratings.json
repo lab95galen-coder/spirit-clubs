@@ -128,7 +128,7 @@
     "note": "Норм, но мелкий\n"
   },
   "tekhnopark": {
-    "r1": null,
+    "r1": 5,
     "r2": 5,
     "workday": false,
     "weekend": false,
