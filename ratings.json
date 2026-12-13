@@ -57,7 +57,7 @@
   },
   "krylatskoe": {
     "r1": null,
-    "r2": null,
+    "r2": 5,
     "workday": false,
     "weekend": false,
     "avoid": false,
