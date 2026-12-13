@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spirit. Fitness 24/7 — Общий рейтинг</title>
+    <style>
+        :root {
+            --bg: #0f1115;
+            --card-bg: #181b22;
+            --card-border: #2a2f3d;
+            --accent: #ff2a5f;
+            --accent-hover: #e01e4f;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --star-active: #fbbf24;
+            --star-inactive: #374151;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 24px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-badge {
+            background: var(--accent);
+            color: white;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .sync-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--card-bg);
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #6b7280;
+        }
+        .status-dot.ok { background: #10b981; }
+        .status-dot.loading { background: #fbbf24; }
+        .status-dot.err { background: #ef4444; }
+        .sync-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+        .btn-secondary {
+            background: #252a36;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+        .btn-secondary:hover {
+            background: #2f3646;
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 768px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+        }
+        input[type="text"], select {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent);
+        }
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .stats-bar strong {
+            color: var(--text-main);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .card:hover {
+            border-color: #3e465b;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .club-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .club-address {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .club-mall {
+            font-size: 12px;
+            color: #6b7280;
+        }
+        .avg-badge {
+            background: #252a36;
+            border: 1px solid var(--card-border);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--star-active);
+            white-space: nowrap;
+        }
+        .ratings-box {
+            background: #12141a;
+            padding: 10px 12px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .rating-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .rating-label {
+            color: var(--text-muted);
+            min-width: 65px;
+        }
+        .stars {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .star {
+            font-size: 20px;
+            color: var(--star-inactive);
+            cursor: pointer;
+            user-select: none;
+            line-height: 1;
+        }
+        .star:hover {
+            transform: scale(1.15);
+        }
+        .star.active {
+            color: var(--star-active);
+        }
+        .zero-btn {
+            font-size: 11px;
+            color: #6b7280;
+            background: transparent;
+            padding: 2px 6px;
+            margin-left: 4px;
+            border-radius: 4px;
+        }
+        .zero-btn:hover {
+            color: #fff;
+            background: #252a36;
+        }
+        .zero-btn.is-zero {
+            color: #ef4444;
+            font-weight: 700;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tag-btn {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #12141a;
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+            font-weight: 500;
+        }
+        .tag-btn.active-workday {
+            background: rgba(59, 130, 246, 0.18);
+            color: #60a5fa;
+            border-color: #3b82f6;
+        }
+        .tag-btn.active-weekend {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border-color: #10b981;
+        }
+        .tag-btn.active-avoid {
+            background: rgba(239, 68, 68, 0.18);
+            color: #f87171;
+            border-color: #ef4444;
+        }
+        textarea {
+            width: 100%;
+            background: #12141a;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 13px;
+            resize: vertical;
+            min-height: 64px;
+            outline: none;
+        }
+        textarea:focus {
+            border-color: var(--accent);
+        }
+        textarea::placeholder {
+            color: #525866;
+        }
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #10b981;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: all 0.25s;
+            z-index: 100;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <span class="logo-badge">24/7</span>
+            <h1>Spirit. Fitness — Общий рейтинг залов</h1>
+        </div>
+        <div style="font-size: 13px; color: var(--text-muted);">
+            Круглосуточных клубов: <strong style="color: #fff;">22</strong>
+        </div>
+    </header>
+
+        <div class="sync-panel">
+        <div class="sync-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Подключение к GitHub...</span>
+        </div>
+        <div class="sync-buttons">
+            <button class="btn-primary" id="tokenBtn">🔑 Ввести токен</button>
+            <button class="btn-secondary" id="refreshBtn">🔄 Обновить</button>
+            <button class="btn-secondary" id="copyLinkBtn">Ссылка с токеном для друга</button>
+            <button class="btn-secondary" id="exportBtn">Резервная копия JSON</button>
+        </div>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Поиск по метро, улице или ТЦ...">
+        <select id="filterSelect"></select>
+        <select id="sortSelect"></select>
+    </div>
+
+    <div class="stats-bar" id="statsBar"></div>
+    <div class="grid" id="clubsGrid"></div>
+</div>
+
+<div class="toast" id="toast">Готово!</div>
+
+<script>
+const CLUBS = [
+{ id: "avtozavodskaya", name: "Автозаводская", address: "ул. Ленинская Слобода, д. 26, стр. 2", mall: "ТРЦ «Глобал Молл», 2 этаж" },
+{ id: "altufyevo", name: "Алтуфьево", address: "Алтуфьевское ш., д. 24, корп. 1", mall: "ТЦ «Улей», 2 этаж" },
+{ id: "belyaevo", name: "Беляево", address: "ул. Миклухо-Маклая, д. 18, корп. 2", mall: "ТЦ «Беляево»" },
+{ id: "gagarinsky", name: "Гагаринский", address: "ул. Вавилова, д. 3", mall: "ТРЦ «Гагаринский»" },
+{ id: "dezhneva", name: "Дежнёва", address: "пр-д Дежнёва, д. 23", mall: "ТЦ «ЭгоМолл»" },
+{ id: "kashirskoe", name: "Каширское шоссе", address: "Каширское ш., д. 80", mall: "ТЦ «Каширский»" },
+{ id: "kotelniki", name: "Котельники", address: "г. Котельники, Сосновая ул., д. 5", mall: "ЖК «Оранж Парк»" },
+{ id: "krylatskoe", name: "Крылатское", address: "Осенний б-р, д. 12", mall: "ТРЦ «Крылатский»" },
+{ id: "matveevsky", name: "Матвеевский", address: "Очаковское ш., д. 3А", mall: "ТРЦ «Матвеевский», 3 этаж" },
+{ id: "nekrasovka", name: "Некрасовка", address: "Рождественская ул., д. 20", mall: "ТЦ «Краски»" },
+{ id: "nizhegorodskaya", name: "Нижегородская", address: "Рязанский пр-т, д. 2, корп. 2", mall: "ТРЦ «Город», 3 этаж" },
+{ id: "prokshino", name: "Прокшино", address: "Николо-Хованская ул., д. 7, стр. 1", mall: "ТЦ «Сиеста»" },
+{ id: "rasskazovka", name: "Рассказовка", address: "ул. Корнея Чуковского, д. 2", mall: "ТРЦ «Сказка»" },
+{ id: "savelovskaya", name: "Савёловская", address: "ул. Двинцев, д. 3", mall: "БЦ «Stone Савёловская», 2 этаж" },
+{ id: "sevastopolsky", name: "Севастопольский проспект", address: "Севастопольский пр-т, д. 28, корп. 2", mall: "2 этаж" },
+{ id: "strogino", name: "Строгино", address: "Строгинский б-р, д. 1", mall: "ТЦ «Дарья»" },
+{ id: "tekhnopark", name: "Технопарк", address: "пр-т Андропова, д. 8", mall: "ТРЦ «Мегаполис», 4 этаж" },
+{ id: "tulskaya", name: "Тульская", address: "Большая Тульская ул., д. 13", mall: "ТЦ «Ереван Плаза»" },
+{ id: "federation", name: "Федерация", address: "Пресненская наб., д. 12", mall: "Башня «Федерация», -4 этаж" },
+{ id: "chertanovskaya", name: "Чертановская", address: "Балаклавский пр-т, д. 16А", mall: "ТЦ «Альянс»" },
+{ id: "shchukinskaya", name: "Щукинская", address: "Авиационная ул., д. 66", mall: "ЖК «Алые Паруса»" },
+{ id: "yugo_vostochnaya", name: "Юго-Восточная", address: "Ферганская ул., д. 17", mall: "ТЦ «Ферганский»" }
+];
+const FILTERS = [
+{ value: "all", label: "Все клубы (24/7)" },
+{ value: "workday", label: "☀️ Будни перед работой" },
+{ value: "weekend", label: "🛋️ По выходным" },
+{ value: "rated", label: "⭐ Уже оценили" },
+{ value: "unrated", label: "🆕 Еще не были" },
+{ value: "avoid", label: "⛔ Не зашло" }
+];
+const SORTS = [
+{ value: "name", label: "По алфавиту (А–Я)" },
+{ value: "rating-desc", label: "Сначала высокий общий балл" },
+{ value: "rating-asc", label: "Сначала низкий общий балл" }
+];
+const GITHUB_OWNER = "lab95galen-coder";
+const GITHUB_REPO = "spirit-clubs";
+const DATA_PATH = "ratings.json";
+
+const API_URL = "https:" + "//" + "api." + "github" + ".com/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/contents/" + DATA_PATH;
+const TOKEN_KEY = "spirit_gh_pat_v1";
+const CACHE_KEY = "spirit_gh_cache_v1";
+
+let userData = {};
+let currentSha = null;
+let saveTimer = null;
+
+function setStatus(type, text) {
+    document.getElementById("statusDot").className = "status-dot " + type;
+    document.getElementById("statusText").textContent = text;
+}
+function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+function encodeB64(str) { return btoa(unescape(encodeURIComponent(str))); }
+function decodeB64(b64) { return decodeURIComponent(escape(atob(b64.replace(/\s/g, "")))); }
+
+function checkHashToken() {
+    const hash = window.location.hash;
+    if (hash && hash.startsWith("#token=")) {
+        const t = decodeURIComponent(hash.replace("#token=", "")).trim();
+        if (t) {
+            localStorage.setItem(TOKEN_KEY, t);
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            showToast("Токен доступа сохранен в браузере!");
+        }
+    }
+}
+
+function askToken() {
+    const entered = prompt("Вставьте ваш GitHub Fine-grained Token (github_pat_...):", getToken());
+    if (entered !== null) {
+        localStorage.setItem(TOKEN_KEY, entered.trim());
+        loadFromGitHub(true);
+    }
+}
+
+function initControls() {
+    const fSel = document.getElementById("filterSelect");
+    FILTERS.forEach(i => { const o = document.createElement("option"); o.value = i.value; o.textContent = i.label; fSel.appendChild(o); });
+    const sSel = document.getElementById("sortSelect");
+    SORTS.forEach(i => { const o = document.createElement("option"); o.value = i.value; o.textContent = i.label; sSel.appendChild(o); });
+    document.getElementById("searchInput").addEventListener("input", renderClubs);
+    fSel.addEventListener("change", renderClubs);
+    sSel.addEventListener("change", renderClubs);
+    document.getElementById("tokenBtn").addEventListener("click", askToken);
+    document.getElementById("refreshBtn").addEventListener("click", () => loadFromGitHub(true));
+    document.getElementById("copyLinkBtn").addEventListener("click", copyInviteLink);
+    document.getElementById("exportBtn").addEventListener("click", exportJSON);
+}
+
+function isRepoReady() {
+    return GITHUB_OWNER && GITHUB_REPO && !GITHUB_OWNER.includes("ВАШ_НИК");
+}
+
+async function loadFromGitHub(manual) {
+    const cached = localStorage.getItem(CACHE_KEY);
+    if (cached && Object.keys(userData).length === 0) {
+        try { userData = JSON.parse(cached); renderClubs(); } catch (e) {}
+    }
+    if (!isRepoReady()) { setStatus("err", "Впишите GITHUB_OWNER в код index.html"); renderClubs(); return; }
+    const token = getToken();
+    if (!token) { setStatus("err", "Нажмите «🔑 Ввести токен», чтобы включить синхронизацию"); renderClubs(); return; }
+
+    setStatus("loading", "Загрузка ratings.json из GitHub...");
+    try {
+        const res = await fetch(API_URL + "?t=" + Date.now(), {
+            headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const fileData = await res.json();
+        currentSha = fileData.sha;
+        const parsed = JSON.parse(decodeB64(fileData.content || "") || "{}");
+        userData = parsed && typeof parsed === "object" ? parsed : {};
+        localStorage.setItem(CACHE_KEY, JSON.stringify(userData));
+        renderClubs();
+        const now = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+        setStatus("ok", "Синхронизировано с GitHub (" + now + ")");
+        if (manual) showToast("Оценки загружены из репозитория!");
+    } catch (err) {
+        setStatus("err", "Ошибка доступа к GitHub (проверьте токен или файл ratings.json)");
+        renderClubs();
+    }
+}
+
+function queueSave() {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(userData));
+    updateStats();
+    const token = getToken();
+    if (!isRepoReady() || !token) return;
+
+    setStatus("loading", "Сохранение в GitHub...");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+        try {
+            const checkRes = await fetch(API_URL + "?t=" + Date.now(), {
+                headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+            });
+            if (checkRes.ok) {
+                const checkJson = await checkRes.json();
+                currentSha = checkJson.sha;
+            }
+            const payload = {
+                message: "Обновление рейтинга Spirit. Fitness",
+                content: encodeB64(JSON.stringify(userData, null, 2))
+            };
+            if (currentSha) payload.sha = currentSha;
+
+            const putRes = await fetch(API_URL, {
+                method: "PUT",
+                headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!putRes.ok) throw new Error("HTTP " + putRes.status);
+            const putJson = await putRes.json();
+            if (putJson.content && putJson.content.sha) currentSha = putJson.content.sha;
+            const now = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+            setStatus("ok", "Сохранено в GitHub (" + now + ")");
+        } catch (err) {
+            setStatus("err", "Ошибка записи в GitHub (нажмите «Обновить»)");
+        }
+    }, 800);
+}
+
+function getClubState(id) {
+    if (!userData[id]) userData[id] = { r1: null, r2: null, workday: false, weekend: false, avoid: false, note: "" };
+    return userData[id];
+}
+
+function getAverage(state) {
+    const vals = [];
+    if (state.r1 !== null && state.r1 !== undefined) vals.push(state.r1);
+    if (state.r2 !== null && state.r2 !== undefined) vals.push(state.r2);
+    if (vals.length === 0) return null;
+    return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1));
+}
+
+function setRating(id, who, value) { getClubState(id)[who] = value; renderClubs(); queueSave(); }
+function toggleTag(id, tag) { const s = getClubState(id); s[tag] = !s[tag]; renderClubs(); queueSave(); }
+function updateNote(id, text) { getClubState(id).note = text; queueSave(); }
+
+function updateStats() {
+    let rated = 0, wd = 0, we = 0;
+    CLUBS.forEach(c => {
+        const s = userData[c.id];
+        if (s) { if (getAverage(s) !== null) rated++; if (s.workday) wd++; if (s.weekend) we++; }
+    });
+    const bar = document.getElementById("statsBar");
+    bar.textContent = "";
+    const rows = [
+        { k: "Оценено клубов: ", v: rated + " / " + CLUBS.length },
+        { k: "Перед работой: ", v: String(wd) },
+        { k: "На выходные: ", v: String(we) }
+    ];
+    rows.forEach(p => {
+        const sp = document.createElement("span"); sp.textContent = p.k;
+        const st = document.createElement("strong"); st.textContent = p.v;
+        sp.appendChild(st); bar.appendChild(sp);
+    });
+}
+
+function createStarRow(id, labelText, who, currentVal) {
+    const line = document.createElement("div"); line.className = "rating-line";
+    const lbl = document.createElement("span"); lbl.className = "rating-label"; lbl.textContent = labelText; line.appendChild(lbl);
+    const wrap = document.createElement("div"); wrap.className = "stars";
+    for (let i = 1; i <= 5; i++) {
+        const st = document.createElement("span");
+        st.className = "star" + (currentVal !== null && i <= currentVal ? " active" : "");
+        st.textContent = "★"; st.title = i + " из 5";
+        st.addEventListener("click", () => setRating(id, who, i));
+        wrap.appendChild(st);
+    }
+    const zBtn = document.createElement("button");
+    zBtn.className = "zero-btn" + (currentVal === 0 ? " is-zero" : "");
+    zBtn.textContent = "0"; zBtn.title = "Поставить 0 звезд";
+    zBtn.addEventListener("click", () => setRating(id, who, 0));
+    wrap.appendChild(zBtn);
+
+    const cBtn = document.createElement("button");
+    cBtn.className = "zero-btn"; cBtn.textContent = "✕"; cBtn.title = "Сбросить оценку";
+    cBtn.addEventListener("click", () => setRating(id, who, null));
+    wrap.appendChild(cBtn);
+    line.appendChild(wrap);
+    return line;
+}
+
+function renderClubs() {
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    const f = document.getElementById("filterSelect").value;
+    const s = document.getElementById("sortSelect").value;
+
+    const filtered = CLUBS.filter(club => {
+        const st = getClubState(club.id), avg = getAverage(st);
+        const match = club.name.toLowerCase().includes(q) || club.address.toLowerCase().includes(q) || club.mall.toLowerCase().includes(q);
+        if (!match) return false;
+        if (f === "workday") return st.workday;
+        if (f === "weekend") return st.weekend;
+        if (f === "avoid") return st.avoid;
+        if (f === "rated") return avg !== null;
+        if (f === "unrated") return avg === null;
+        return true;
+    });
+
+    filtered.sort((a, b) => {
+        const avgA = getAverage(getClubState(a.id)), avgB = getAverage(getClubState(b.id));
+        if (s === "rating-desc") return (avgB !== null ? avgB : -1) - (avgA !== null ? avgA : -1) || a.name.localeCompare(b.name);
+        if (s === "rating-asc") return (avgA !== null ? avgA : 99) - (avgB !== null ? avgB : 99) || a.name.localeCompare(b.name);
+        return a.name.localeCompare(b.name);
+    });
+
+    const grid = document.getElementById("clubsGrid");
+    grid.textContent = "";
+
+    filtered.forEach(club => {
+        const st = getClubState(club.id), avg = getAverage(st);
+        const card = document.createElement("div"); card.className = "card";
+        const hdr = document.createElement("div"); hdr.className = "card-header";
+	const info = document.createElement("div");
+const ttl = document.createElement("div"); ttl.className = "club-title"; ttl.textContent = club.name;
+const adr = document.createElement("div"); adr.className = "club-address"; adr.textContent = club.address;
+const mll = document.createElement("div"); mll.className = "club-mall"; mll.textContent = club.mall;
+info.appendChild(ttl); info.appendChild(adr); info.appendChild(mll);
+const badge = document.createElement("div"); badge.className = "avg-badge";
+badge.textContent = avg !== null ? "★ " + avg : "—";
+hdr.appendChild(info); hdr.appendChild(badge); card.appendChild(hdr);
+const rBox = document.createElement("div"); rBox.className = "ratings-box";
+rBox.appendChild(createStarRow(club.id, "Я:", "r1", st.r1));
+rBox.appendChild(createStarRow(club.id, "Друг:", "r2", st.r2));
+card.appendChild(rBox);
+const tags = document.createElement("div"); tags.className = "tags";
+[
+{ key: "workday", cls: "active-workday", lbl: "☀️ Будни перед работой" },
+{ key: "weekend", cls: "active-weekend", lbl: "🛋️ По выходным" },
+{ key: "avoid", cls: "active-avoid", lbl: "⛔ Не зашло" }
+].forEach(t => {
+const btn = document.createElement("button");
+btn.className = "tag-btn" + (st[t.key] ? " " + t.cls : "");
+btn.textContent = t.lbl;
+btn.addEventListener("click", () => toggleTag(club.id, t.key));
+tags.appendChild(btn);
+});
+card.appendChild(tags);
+const ta = document.createElement("textarea");
+ta.placeholder = "Замечания: загруженность, стойки, сауна, ночной вход...";
+ta.value = st.note || "";
+ta.addEventListener("input", e => updateNote(club.id, e.target.value));
+card.appendChild(ta);
+grid.appendChild(card);
+});
+updateStats();
+}
+function copyInviteLink() {
+const token = getToken();
+const baseUrl = window.location.origin + window.location.pathname;
+const url = token ? baseUrl + "#token=" + encodeURIComponent(token) : baseUrl;
+navigator.clipboard.writeText(url).then(() => {
+showToast(token ? "Ссылка с токеном скопирована для друга!" : "Ссылка на сайт скопирована!");
+}).catch(() => prompt("Скопируйте ссылку вручную:", url));
+}
+function exportJSON() {
+const blob = new Blob([JSON.stringify(userData, null, 2)], { type: "application/json" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a"); a.href = url; a.download = "spirit-247-backup.json"; a.click();
+URL.revokeObjectURL(url);
+}
+function showToast(msg) {
+const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+setTimeout(() => t.classList.remove("show"), 3000);
+}
+checkHashToken();
+initControls();
+loadFromGitHub(false);
+setInterval(() => {
+if (document.activeElement && document.activeElement.tagName === "TEXTAREA") return;
+loadFromGitHub(false);
+}, 25000);
+</script>
+</body>
+</html>
