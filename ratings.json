@@ -113,7 +113,7 @@
   },
   "sevastopolsky": {
     "r1": null,
-    "r2": null,
+    "r2": 2,
     "workday": false,
     "weekend": false,
     "avoid": false,
