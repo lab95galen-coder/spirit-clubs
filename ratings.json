@@ -49,7 +49,7 @@
   },
   "kotelniki": {
     "r1": 4,
-    "r2": null,
+    "r2": 3,
     "workday": false,
     "weekend": false,
     "avoid": true,
@@ -57,7 +57,7 @@
   },
   "krylatskoe": {
     "r1": null,
-    "r2": 5,
+    "r2": null,
     "workday": false,
     "weekend": false,
     "avoid": false,
