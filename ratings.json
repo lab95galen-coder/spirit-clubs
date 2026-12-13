@@ -33,7 +33,7 @@
   },
   "dezhneva": {
     "r1": null,
-    "r2": null,
+    "r2": 4,
     "workday": false,
     "weekend": false,
     "avoid": false,
