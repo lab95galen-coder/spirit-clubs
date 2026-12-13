@@ -130,7 +130,7 @@
   "tekhnopark": {
     "r1": 5,
     "r2": 5,
-    "workday": false,
+    "workday": true,
     "weekend": false,
     "avoid": false,
     "note": "Норм"
